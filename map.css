@@ -1,0 +1,45 @@
+
+/* Presentations: Karte der Vorträge */
+.talk-map { margin: 1rem 0 0; }
+.map-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .9rem; margin-bottom: .75rem; }
+.map-play { display: grid; place-items: center; width: 2rem; height: 2rem; padding: 0; border: 0; border-radius: 50%; background: var(--accent); color: var(--bg); cursor: pointer; transition: transform .18s ease; }
+.map-play:hover { transform: scale(1.1); }
+.map-play svg { width: .9rem; height: .9rem; fill: currentColor; }
+.map-play .i-pause, .map-play.playing .i-play { display: none; }
+.map-play.playing .i-pause { display: inline; }
+.map-years, .map-zoom { display: flex; flex-wrap: wrap; gap: .3rem; }
+.map-zoom { margin-left: auto; }
+.map-years button, .map-zoom button { padding: .1rem .5rem; border: 1px solid var(--line); border-radius: 4px; background: none; color: var(--muted); font: 500 .78rem var(--serif); cursor: pointer; transition: color .15s, border-color .15s, background .15s; }
+.map-years button:hover, .map-zoom button:hover { color: var(--accent); border-color: var(--accent); }
+.map-years button[aria-pressed=true], .map-zoom button[aria-pressed=true] { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+.map-frame { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: var(--bg-dark); }
+.map-svg { display: block; width: 100%; height: auto; aspect-ratio: 960 / 430; }
+.map-land { fill: var(--card); stroke: var(--line); stroke-width: .5; vector-effect: non-scaling-stroke; }
+.map-city { fill: var(--accent); fill-opacity: .8; stroke: var(--bg-dark); opacity: 0; transition: opacity .35s, r .35s; pointer-events: none; }
+.map-city.on { opacity: 1; pointer-events: auto; cursor: pointer; }
+.map-city.upcoming { fill: none; stroke: var(--accent); }
+.map-city.on:hover { fill-opacity: 1; }
+.map-base { fill: var(--text); stroke: var(--bg-dark); cursor: pointer; }
+.map-stay { fill: none; stroke: var(--text); opacity: 0; pointer-events: none; transition: opacity .35s; }
+.map-stay.on { opacity: 1; pointer-events: auto; cursor: pointer; }
+.map-label { fill: var(--text); stroke: var(--bg-dark); stroke-linejoin: round; paint-order: stroke; font-family: var(--sans); font-weight: 500; cursor: default; }
+.map-label-city { fill: var(--muted); }
+.map-lead { stroke: var(--muted); opacity: .6; }
+.map-labels { transition: opacity .2s; }
+.map-line { fill: none; stroke: var(--accent); stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: .9; transition: stroke-dashoffset 1s ease-out, opacity .6s; pointer-events: none; }
+.map-line.drawn { stroke-dashoffset: 0; }
+.map-line.old { opacity: .3; }
+.map-year-label { position: absolute; top: .6rem; right: .6rem; padding: .1rem .55rem; border-radius: 4px; background: var(--accent); color: var(--bg); font: 500 .85rem var(--serif); pointer-events: none; }
+.map-year-label:empty { display: none; }
+.map-tip { position: absolute; z-index: 2; max-width: 300px; padding: .45rem .65rem; border: 1px solid var(--line); border-radius: 6px; background: var(--card); box-shadow: var(--shadow); color: var(--text); font: 400 .8rem/1.4 var(--sans); pointer-events: none; }
+.map-tip strong { display: block; margin-bottom: .15rem; font: 500 .9rem var(--serif); }
+.map-tip span { display: block; color: var(--muted); }
+.map-legend { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; margin: .5rem 0 0; color: var(--muted); font: 400 .8rem var(--sans); }
+.map-legend span { display: inline-block; margin-left: .8rem; }
+.map-legend span:first-child { margin-left: 0; }
+.lg-dot { width: .7rem; height: .7rem; border-radius: 50%; background: var(--accent); }
+.lg-up { width: .7rem; height: .7rem; border: 1.5px solid var(--accent); border-radius: 50%; }
+.lg-base { width: .6rem; height: .6rem; background: var(--text); }
+.lg-stay { width: 0; height: 0; border-left: .38rem solid transparent; border-right: .38rem solid transparent; border-bottom: .62rem solid var(--text); }
+@media (max-width: 640px) { .map-zoom { margin-left: 0; } }
+:root[data-theme=light] .map-land { fill: #dde1e8; stroke: #c9ced7; }
