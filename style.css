@@ -81,6 +81,10 @@ footer { padding: 1.1rem 16px; background: var(--bg-dark); color: var(--muted); 
 .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; font-size: 0; }
 .chip, .chips a { display: inline-block; padding: .18rem .65rem; border: 1px solid var(--line); border-radius: 4px; background: none; color: var(--accent); font: 500 .85rem var(--serif); text-decoration: none; cursor: pointer; transition: background .15s, border-color .15s; }
 .chip:hover, .chips a:hover, .chip[aria-expanded=true] { background: var(--accent-soft); border-color: var(--accent); }
+.socials { display: flex; justify-content: center; align-items: center; gap: 1.1rem; margin-top: .9rem; }
+.socials a { display: block; color: var(--accent); line-height: 0; transition: transform .18s ease; }
+.socials a:hover { transform: scale(1.2); }
+.socials svg { width: auto; height: 1.4rem; fill: currentColor; }
 .chip-sm { margin-left: .6rem; padding: .08rem .55rem; font-size: .78rem; line-height: 1.5; vertical-align: .1em; }
 .job-market .chip { margin-left: .6rem; padding: .2rem .75rem; font-size: .9rem; vertical-align: .05em; }
 .chip svg { width: .95em; height: .95em; margin-right: .35em; vertical-align: -.15em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -169,9 +173,9 @@ figcaption { margin-top: .5rem; color: var(--muted); font-size: .9rem; }
 @media (max-width: 860px) {
   .page { grid-template-columns: 1fr; gap: 2rem; padding-top: 1.75rem; }
   .sidebar { position: static; display: grid; grid-template-columns: 110px 1fr; gap: 0 1.1rem; align-items: center; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); text-align: left; }
-  .sidebar img { grid-row: 1 / 4; margin: 0; }
+  .sidebar img { grid-row: 1 / 5; margin: 0; }
   .sidebar-role { margin: 0 0 .6rem; padding: 0; border: 0; }
-  .chips { justify-content: flex-start; }
+  .chips, .socials { justify-content: flex-start; }
   .welcome { max-width: none; padding-top: 0; }
   .about-grid { grid-template-columns: 1fr; }
   .about-grid figure { max-width: 420px; }
